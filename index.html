@@ -1,0 +1,1643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PIB Pulse — Daily Policy Digest &amp; AI Explainer</title>
+
+  <!-- Google Fonts: Playfair Display for Editorial Headlines, Inter for UI & Body -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+          },
+          colors: {
+            canvas: '#FAF8F5',
+            ink: '#1A1D24',
+            navy: '#1B365D',
+            terracotta: '#D95D39',
+            borderwarm: '#E5E0D8',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #1A1D24;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @keyframes pageEnter {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-page-enter {
+      animation: pageEnter 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-[#D95D39]/20 selection:text-[#1B365D] min-h-screen flex flex-col">
+
+  <!-- ===================================================================== -->
+  <!-- PAGE 1: FEED VIEW                                                     -->
+  <!-- ===================================================================== -->
+  <div id="view-feed" class="flex-1 flex flex-col animate-page-enter">
+    <!-- Masthead Header -->
+    <header class="bg-white border-b border-[#E5E0D8] sticky top-0 z-30 shadow-[0_1px_3px_rgba(26,29,36,0.04)]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <!-- Brand & Date -->
+          <div class="flex items-start sm:items-center gap-3.5">
+            <div class="w-11 h-11 rounded-xl bg-[#1B365D] flex items-center justify-center shrink-0 shadow-sm border-b-[3px] border-[#D95D39]">
+              <svg class="w-6 h-6 text-[#FAF8F5]" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
+              </svg>
+            </div>
+            <div>
+              <div class="flex flex-wrap items-center gap-2.5">
+                <h1 class="font-serif font-black text-2xl sm:text-[26px] tracking-tight text-[#1A1D24] leading-none">
+                  PIB Pulse
+                </h1>
+                <span class="hidden sm:inline text-[#E5E0D8] font-light text-xl">|</span>
+                <span class="text-xs sm:text-sm font-semibold text-[#1B365D] tracking-wide uppercase">Daily Policy Digest</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 mt-1.5 text-xs text-slate-500 font-medium">
+                <span class="inline-flex items-center gap-1.5 text-[#D95D39] font-semibold">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#D95D39]"></span>
+                  Friday, December 4, 2026
+                </span>
+                <span>•</span>
+                <span>Press Information Bureau, India</span>
+                <span>•</span>
+                <span><strong id="feed-stat-total" class="text-[#1A1D24]">9</strong> Releases</span>
+                <span>•</span>
+                <span><strong id="feed-stat-saved" class="text-[#D95D39]">0</strong> Saved</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Primary Action Buttons -->
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button id="btn-open-compile" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-[#1B365D] hover:bg-[#132847] text-white transition shadow-sm cursor-pointer">
+              <svg class="w-4 h-4 text-[#F3B09A]" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+              </svg>
+              <span>+ Compile New PIB</span>
+            </button>
+            <button id="btn-export-digest" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-[#FAF8F5] hover:bg-[#F1ECE4] text-[#1A1D24] border border-[#E5E0D8] transition cursor-pointer">
+              <svg class="w-4 h-4 text-[#1B365D]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+              <span>Export Daily Digest (.md)</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Search & Filter Bar -->
+    <section class="bg-[#FAF8F5] border-b border-[#E5E0D8]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 space-y-3.5">
+        <div class="flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+          <!-- Search Bar -->
+          <div class="relative flex-1 max-w-lg">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            <input id="search-input" type="text" placeholder="Search headlines, ministries, PIB ID, or policy keywords..."
+              class="w-full pl-10 pr-4 py-2.5 text-sm bg-white border border-[#E5E0D8] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1B365D]/15 focus:border-[#1B365D] transition shadow-xs" />
+          </div>
+
+          <!-- UPSC GS Paper Filters -->
+          <div id="gs-filter-group" class="flex items-center gap-1 overflow-x-auto no-scrollbar bg-white p-1 rounded-xl border border-[#E5E0D8]">
+            <button data-gs="All" class="gs-btn px-3 py-1.5 text-xs font-semibold rounded-lg transition bg-[#1B365D] text-white cursor-pointer whitespace-nowrap">All</button>
+            <button data-gs="GS-I" class="gs-btn px-3 py-1.5 text-xs font-semibold rounded-lg transition text-slate-600 hover:bg-[#FAF8F5] cursor-pointer whitespace-nowrap">GS-I</button>
+            <button data-gs="GS-II" class="gs-btn px-3 py-1.5 text-xs font-semibold rounded-lg transition text-slate-600 hover:bg-[#FAF8F5] cursor-pointer whitespace-nowrap">GS-II</button>
+            <button data-gs="GS-III" class="gs-btn px-3 py-1.5 text-xs font-semibold rounded-lg transition text-slate-600 hover:bg-[#FAF8F5] cursor-pointer whitespace-nowrap">GS-III</button>
+            <button data-gs="Prelims" class="gs-btn px-3 py-1.5 text-xs font-semibold rounded-lg transition text-slate-600 hover:bg-[#FAF8F5] cursor-pointer whitespace-nowrap">Prelims</button>
+            <button data-gs="Saved" class="gs-btn px-3 py-1.5 text-xs font-semibold rounded-lg transition text-slate-600 hover:bg-[#FAF8F5] cursor-pointer whitespace-nowrap flex items-center gap-1">
+              <svg class="w-3.5 h-3.5 text-[#D95D39]" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M5 4a2 2 0 012-2h6a2 2 0 012 2v14l-5-2.5L5 18V4z"/>
+              </svg>
+              <span>Saved</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Ministry Filter Chips -->
+        <div id="ministry-chips" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Responsive Grid of Article Cards -->
+    <main class="max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-7 flex-1">
+      <div class="flex items-center justify-between mb-5">
+        <p class="text-xs font-bold uppercase tracking-wider text-slate-500">
+          Showing <span id="feed-visible-count" class="text-[#1A1D24]">9</span> Compiled Releases
+        </p>
+        <p class="text-xs text-slate-500 hidden sm:block">Click any release to open the full-page AI Explainer Studio</p>
+      </div>
+
+      <div id="feed-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Cards rendered dynamically -->
+      </div>
+
+      <!-- Empty State -->
+      <div id="feed-empty" class="hidden bg-white border border-[#E5E0D8] rounded-2xl p-12 text-center max-w-lg mx-auto mt-6">
+        <div class="w-12 h-12 rounded-full bg-[#FAF8F5] border border-[#E5E0D8] flex items-center justify-center mx-auto mb-3 text-slate-400">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+        <h3 class="font-serif font-bold text-lg text-[#1A1D24]">No matching PIB releases</h3>
+        <p class="text-sm text-slate-500 mt-1">Adjust your search terms or reset the Ministry and GS Paper filters.</p>
+        <button id="btn-reset-filters" class="mt-4 px-4 py-2 rounded-xl text-xs font-semibold bg-[#1B365D] text-white hover:bg-[#132847] transition cursor-pointer">
+          Reset All Filters
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- PAGE 2: DEDICATED FULL-PAGE ARTICLE & AI EXPLAINER VIEW               -->
+  <!-- ===================================================================== -->
+  <div id="view-article" class="hidden flex-1 flex flex-col animate-page-enter">
+    <!-- Sticky Top Navigation Bar -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-[#E5E0D8] shadow-[0_1px_3px_rgba(26,29,36,0.04)]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <!-- Left: Prominent Back Button -->
+          <div class="flex items-center gap-3">
+            <button id="btn-back-feed" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#FAF8F5] hover:bg-[#F1ECE4] text-[#1B365D] border border-[#E5E0D8] transition cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+              </svg>
+              <span>Back to Daily Feed</span>
+            </button>
+            <span id="article-counter" class="hidden sm:inline-block text-xs font-semibold text-slate-500 bg-[#FAF8F5] px-2.5 py-1 rounded-lg border border-[#E5E0D8]">
+              Release 1 of 9
+            </span>
+          </div>
+
+          <!-- Center/Right: Pagination + Bookmark + Export -->
+          <div class="flex items-center gap-2">
+            <!-- Prev / Next Pagination -->
+            <div class="inline-flex items-center rounded-xl border border-[#E5E0D8] bg-white overflow-hidden">
+              <button id="btn-prev-article" class="inline-flex items-center gap-1 px-3 py-2 text-xs font-semibold text-[#1A1D24] hover:bg-[#FAF8F5] disabled:opacity-40 disabled:cursor-not-allowed transition border-r border-[#E5E0D8] cursor-pointer">
+                <span>← Prev</span>
+              </button>
+              <button id="btn-next-article" class="inline-flex items-center gap-1 px-3 py-2 text-xs font-semibold text-[#1A1D24] hover:bg-[#FAF8F5] disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer">
+                <span>Next →</span>
+              </button>
+            </div>
+
+            <!-- Bookmark Toggle -->
+            <button id="btn-article-bookmark" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border border-[#E5E0D8] bg-white hover:bg-[#FAF8F5] text-slate-700 transition cursor-pointer">
+              <svg id="article-bookmark-icon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+              </svg>
+              <span id="article-bookmark-label" class="hidden md:inline">Save</span>
+            </button>
+
+            <!-- Export Single Article -->
+            <button id="btn-export-article" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-[#1B365D] hover:bg-[#132847] text-white transition cursor-pointer" title="Export this article as Markdown">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+              <span class="hidden md:inline">Export (.md)</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Full-Page Editorial & AI Studio Workspace -->
+    <main class="max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-7 flex-1">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+
+        <!-- LEFT / MAIN COLUMN (7 cols): Compiled PIB Release -->
+        <article id="article-content-pane" class="lg:col-span-7 bg-white border border-[#E5E0D8] rounded-2xl p-6 sm:p-8 shadow-xs space-y-6">
+          <!-- Dynamically populated -->
+        </article>
+
+        <!-- RIGHT / SECONDARY COLUMN (5 cols): Gemini AI Explainer Suite -->
+        <aside class="lg:col-span-5 bg-white border border-[#E5E0D8] rounded-2xl shadow-xs overflow-hidden lg:sticky lg:top-20 flex flex-col">
+          <!-- Studio Header -->
+          <div class="px-5 py-4 bg-[#1B365D] text-white flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-[#D95D39]"></span>
+              <h2 class="text-sm font-bold tracking-wide">Gemini AI Explainer Suite</h2>
+            </div>
+            <span class="text-[11px] font-medium text-blue-200 bg-white/10 px-2 py-0.5 rounded-md">gemini-3-flash</span>
+          </div>
+
+          <!-- 4 Interactive Studio Tabs -->
+          <div class="grid grid-cols-4 border-b border-[#E5E0D8] bg-[#FAF8F5]">
+            <button data-ai-tab="deepdive" class="ai-tab-btn py-3 px-1 text-[11px] sm:text-xs font-semibold text-center border-b-2 border-[#D95D39] text-[#1B365D] bg-white transition cursor-pointer">
+              Deep-Dive
+            </button>
+            <button data-ai-tab="eli15" class="ai-tab-btn py-3 px-1 text-[11px] sm:text-xs font-semibold text-center border-b-2 border-transparent text-slate-500 hover:text-[#1A1D24] transition cursor-pointer">
+              ELI15
+            </button>
+            <button data-ai-tab="quiz" class="ai-tab-btn py-3 px-1 text-[11px] sm:text-xs font-semibold text-center border-b-2 border-transparent text-slate-500 hover:text-[#1A1D24] transition cursor-pointer">
+              Prelims Quiz
+            </button>
+            <button data-ai-tab="qa" class="ai-tab-btn py-3 px-1 text-[11px] sm:text-xs font-semibold text-center border-b-2 border-transparent text-slate-500 hover:text-[#1A1D24] transition cursor-pointer">
+              Ask AI
+            </button>
+          </div>
+
+          <!-- Studio Body -->
+          <div id="ai-studio-body" class="p-5 max-h-[calc(100vh-220px)] overflow-y-auto">
+            <!-- Dynamically populated per tab -->
+          </div>
+        </aside>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: + COMPILE NEW PIB RELEASE                                      -->
+  <!-- ===================================================================== -->
+  <div id="compile-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#1A1D24]/60 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl border border-[#E5E0D8] shadow-2xl w-full max-w-2xl overflow-hidden animate-page-enter">
+      <div class="px-6 py-4 bg-[#1B365D] text-white flex items-center justify-between">
+        <div>
+          <h3 class="font-serif font-bold text-lg">Compile &amp; Structure PIB Release</h3>
+          <p class="text-xs text-blue-200 mt-0.5">Paste raw PIB text or enter a policy topic — Gemini will format it into a PIB Pulse card.</p>
+        </div>
+        <button id="btn-close-compile" class="p-1.5 rounded-lg text-blue-200 hover:text-white hover:bg-white/10 transition cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="compile-form" class="p-6 space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-xs font-semibold text-[#1A1D24] mb-1">Optional Headline</label>
+            <input id="compile-title" type="text" placeholder="Auto-generated if left blank"
+              class="w-full px-3.5 py-2 text-sm bg-[#FAF8F5] border border-[#E5E0D8] rounded-xl focus:outline-none focus:border-[#1B365D]" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-[#1A1D24] mb-1">Optional Ministry</label>
+            <input id="compile-ministry" type="text" placeholder="e.g., Ministry of Finance"
+              class="w-full px-3.5 py-2 text-sm bg-[#FAF8F5] border border-[#E5E0D8] rounded-xl focus:outline-none focus:border-[#1B365D]" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-[#1A1D24] mb-1">Raw PIB Press Release Text or Topic <span class="text-[#D95D39]">*</span></label>
+          <textarea id="compile-raw" rows="6" required placeholder="Paste the press release text from pib.gov.in or describe a recent government initiative..."
+            class="w-full px-3.5 py-2.5 text-sm bg-[#FAF8F5] border border-[#E5E0D8] rounded-xl focus:outline-none focus:border-[#1B365D] resize-y"></textarea>
+        </div>
+
+        <div id="compile-error" class="hidden p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 font-medium"></div>
+
+        <div class="flex items-center justify-end gap-2.5 pt-2">
+          <button type="button" id="btn-cancel-compile" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-[#FAF8F5] transition cursor-pointer">
+            Cancel
+          </button>
+          <button id="btn-submit-compile" type="submit" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-[#D95D39] hover:bg-[#BF4B29] text-white transition shadow-sm disabled:opacity-60 cursor-pointer">
+            <svg id="compile-spinner" class="hidden w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+            <span id="compile-btn-text">Compile with Gemini AI</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION LOGIC                                                     -->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. PRE-LOADED PIB PRESS RELEASES (FRIDAY, DECEMBER 4, 2026)
+    // =========================================================================
+    const INITIAL_ARTICLES = [
+      {
+        id: 'pib-2346101',
+        prid: '2346101',
+        date: 'December 4, 2026',
+        time: '6:45 PM IST',
+        ministry: 'Ministry of Finance',
+        ministryShort: 'Finance',
+        gsPapers: ['GS-III', 'Prelims'],
+        gsTags: ['GS-III (Indian Economy)', 'Prelims (Banking & Revenue)'],
+        title: 'Finance Minister Addresses 69th Foundation Day of Directorate of Revenue Intelligence; Launches AI-Driven Trade Risk Grid',
+        summary: 'Highlighting DRI\'s vigilance against smuggling and trade-based money laundering, the Finance Minister unveiled a real-time AI Trade Risk Grid to secure India\'s economic frontiers.',
+        atAGlance: [
+          { label: 'Occasion', value: '69th DRI Foundation Day' },
+          { label: 'New System', value: 'AI Trade Risk Grid' },
+          { label: 'Parent Body', value: 'CBIC, Dept. of Revenue' },
+          { label: 'Core Focus', value: 'Anti-Smuggling & TBML' }
+        ],
+        brief: [
+          'Addressing officers on the 69th Foundation Day of the Directorate of Revenue Intelligence (DRI) in New Delhi, the Union Finance Minister commended the agency\'s role in safeguarding India\'s fiscal integrity and national security against transnational smuggling syndicates.',
+          'The Minister formally launched the AI-Driven Trade Risk Grid, an integrated analytics platform that cross-verifies customs manifests, shell-entity registries, and global maritime routing data to flag Trade-Based Money Laundering (TBML), under-invoicing, and narcotics trafficking in real time.',
+          'Emphasizing the balance between enforcement and Ease of Doing Business, the Ministry noted that automated risk profiling has reduced dwell times for compliant exporters while tightening scrutiny on high-risk consignments across major ports and land customs stations.'
+        ]
+      },
+      {
+        id: 'pib-2346088',
+        prid: '2346088',
+        date: 'December 4, 2026',
+        time: '5:30 PM IST',
+        ministry: 'Ministry of Electronics & IT',
+        ministryShort: 'MeitY',
+        gsPapers: ['GS-III', 'GS-II', 'Prelims'],
+        gsTags: ['GS-III (Science & Tech)', 'GS-II (Digital Governance)', 'Prelims (DPI)'],
+        title: 'IndiaAI Mission Crosses 25,000 Indigenous GPU Compute Capacity; Opens Multilingual Indic Dataset Portal',
+        summary: 'MeitY announces major compute milestone under the IndiaAI Mission alongside open-access datasets covering all 22 Eighth Schedule languages for domestic startups and researchers.',
+        atAGlance: [
+          { label: 'Compute Scale', value: '25,000+ GPUs Live' },
+          { label: 'Language Coverage', value: '22 Scheduled Languages' },
+          { label: 'Subsidy Access', value: 'Startups & Academia' },
+          { label: 'Flagship Portal', value: 'AIKosh v2.0' }
+        ],
+        brief: [
+          'The Ministry of Electronics and Information Technology (MeitY) announced that the IndiaAI Compute Portal has surpassed 25,000 empanelled GPUs, offering subsidized, high-performance compute credits to Indian startups, MSMEs, and academic institutions.',
+          'Alongside the compute milestone, MeitY unveiled AIKosh v2.0 — a unified, non-personal public dataset platform hosting over 1,200 curated speech, text, and agricultural-imaging datasets across all 22 Eighth Schedule languages.',
+          'Officials stated that sovereign compute and clean Indic datasets will accelerate indigenous foundation models in healthcare diagnostics, precision farming, and vernacular e-governance while adhering to India\'s Digital Personal Data Protection framework.'
+        ]
+      },
+      {
+        id: 'pib-2346072',
+        prid: '2346072',
+        date: 'December 4, 2026',
+        time: '4:50 PM IST',
+        ministry: 'Ministry of Environment, Forest & Climate Change',
+        ministryShort: 'Environment',
+        gsPapers: ['GS-III', 'Prelims'],
+        gsTags: ['GS-III (Biodiversity)', 'Prelims (Conservation)'],
+        title: 'Project Cheetah Enters Stabilisation Phase with 66 Cheetahs; Landscape-Level Conservation Roadmap Released',
+        summary: 'Marking International Cheetah Day 2026, MoEFCC unveils a multi-state corridor plan and community-led "Cheetah Mitra" expansion across Madhya Pradesh and Rajasthan.',
+        atAGlance: [
+          { label: 'Current Population', value: '66 Cheetahs' },
+          { label: 'Primary Hubs', value: 'Kuno & Gandhi Sagar' },
+          { label: 'New Approach', value: 'Landscape Corridors' },
+          { label: 'Community Role', value: 'Cheetah Mitra Network' }
+        ],
+        brief: [
+          'Inaugurating the National Workshop on International Cheetah Day 2026, the Union Environment Minister announced that Project Cheetah has successfully transitioned from its initial reintroduction phase to ecological stabilisation, with 66 cheetahs thriving across managed landscapes.',
+          'The Ministry released the Landscape-Level Conservation Roadmap (2026–2035), focusing on inter-state wildlife corridors linking Kuno National Park, Gandhi Sagar Wildlife Sanctuary, and adjoining savannah habitats in Rajasthan to support a self-sustaining metapopulation.',
+          'Special emphasis was placed on prey-base augmentation, telemetry-based veterinary care, and expanding the local "Cheetah Mitra" volunteer network to foster coexistence and eco-tourism livelihoods.'
+        ]
+      },
+      {
+        id: 'pib-2346055',
+        prid: '2346055',
+        date: 'December 4, 2026',
+        time: '4:10 PM IST',
+        ministry: 'Ministry of Defence',
+        ministryShort: 'Defence',
+        gsPapers: ['GS-III', 'GS-II'],
+        gsTags: ['GS-III (Defence Indigenization)', 'GS-II (Defence Diplomacy)'],
+        title: 'Raksha Mantri Invites Friendly Nations to Aero India 2027; Highlights Record Indigenous Defence Exports',
+        summary: 'Addressing ambassadors and defence attaches on Navy Day, the Defence Minister pitches co-development, resilient supply chains, and expanded maritime cooperation.',
+        atAGlance: [
+          { label: 'Upcoming Event', value: 'Aero India 2027 (Bengaluru)' },
+          { label: 'Core Theme', value: 'Co-Create & Co-Produce' },
+          { label: 'Export Footprint', value: '90+ Friendly Nations' },
+          { label: 'Policy Anchor', value: 'Aatmanirbhar Bharat' }
+        ],
+        brief: [
+          'Addressing a roundtable of foreign ambassadors and defence attaches in New Delhi, the Raksha Mantri invited friendly nations and global aerospace manufacturers to participate in Aero India 2027 in Bengaluru.',
+          'The Minister underscored India\'s transformation from a major defence importer into a trusted global hub for co-development and co-production, citing indigenous platforms such as LCA Tejas Mk1A, LCH Prachand, and advanced naval systems.',
+          'Coinciding with Navy Day 2026 (commemorating Operation Trident of 1971), the Ministry also reiterated India\'s commitment to being the "Preferred Security Partner" and First Responder across the Indian Ocean Region.'
+        ]
+      },
+      {
+        id: 'pib-2346039',
+        prid: '2346039',
+        date: 'December 4, 2026',
+        time: '3:25 PM IST',
+        ministry: 'Ministry of Health & Family Welfare',
+        ministryShort: 'Health',
+        gsPapers: ['GS-II', 'Prelims'],
+        gsTags: ['GS-II (Health & Social Sector)', 'Prelims (Government Schemes)'],
+        title: 'National Tele-MANAS Crosses 25 Lakh Mental Health Consultations; New Regional Language Video Modules Launched',
+        summary: 'MoHFW expands 24x7 tele-mental health infrastructure with video-based clinical counseling and integration with Ayushman Arogya Mandirs across all States and UTs.',
+        atAGlance: [
+          { label: 'Milestone', value: '25 Lakh+ Calls Handled' },
+          { label: 'Service Type', value: '24x7 Free Tele-Counseling' },
+          { label: 'New Feature', value: 'Video Clinical Consults' },
+          { label: 'Integration', value: 'Ayushman Arogya Mandirs' }
+        ],
+        brief: [
+          'The Ministry of Health and Family Welfare announced that the National Tele Mental Health Programme (Tele-MANAS) has crossed 25 lakh counseling sessions since its inception, operating through 53 dedicated cells across all States and Union Territories.',
+          'To deepen clinical outreach in rural and underserved districts, the Ministry launched video-based psychiatric consultations and vernacular self-care modules integrated directly with e-Sanjeevani and Ayushman Arogya Mandirs.',
+          'NIMHANS Bengaluru continues to serve as the nodal technical centre, with IIT Bengaluru providing digital architecture support to ensure strict patient privacy and multilingual accessibility.'
+        ]
+      },
+      {
+        id: 'pib-2346021',
+        prid: '2346021',
+        date: 'December 4, 2026',
+        time: '2:40 PM IST',
+        ministry: 'Ministry of Agriculture & Farmers Welfare',
+        ministryShort: 'Agriculture',
+        gsPapers: ['GS-III', 'Prelims'],
+        gsTags: ['GS-III (Agriculture & Climate)', 'Prelims (Agri-Tech)'],
+        title: 'Centre Releases 35 New Climate-Resilient, Biofortified Crop Varieties Under Digital Agriculture Mission',
+        summary: 'ICAR-developed heat-tolerant wheat, flood-resilient rice, and zinc-enriched millets aim to safeguard farm incomes against erratic monsoons and boost nutritional security.',
+        atAGlance: [
+          { label: 'New Varieties', value: '35 Climate-Resilient Seeds' },
+          { label: 'Developed By', value: 'ICAR Institutes' },
+          { label: 'Key Traits', value: 'Heat, Drought & Flood Tolerant' },
+          { label: 'Tech Link', value: 'AgriStack Soil Mapping' }
+        ],
+        brief: [
+          'The Ministry of Agriculture and Farmers Welfare released 35 high-yielding, climate-resilient, and biofortified crop varieties developed by the Indian Council of Agricultural Research (ICAR), covering cereals, pulses, oilseeds, and nutri-cereals (Shree Anna).',
+          'The newly notified varieties include terminal heat-tolerant wheat for the Indo-Gangetic Plains, submergence-tolerant paddy for eastern India, and iron- and zinc-biofortified pearl millet to combat hidden hunger.',
+          'Seed distribution will be linked with Krishi Vigyan Kendras (KVKs) and the Digital Agriculture Mission\'s AgriStack farmer registries to deliver localized sowing advisories ahead of the upcoming cropping cycles.'
+        ]
+      },
+      {
+        id: 'pib-2346004',
+        prid: '2346004',
+        date: 'December 4, 2026',
+        time: '1:55 PM IST',
+        ministry: 'Ministry of Science & Technology',
+        ministryShort: 'Science & Tech',
+        gsPapers: ['GS-III', 'Prelims'],
+        gsTags: ['GS-III (Indigenization of Tech)', 'Prelims (Quantum Mission)'],
+        title: 'National Quantum Mission Approves Four Thematic Hubs for Quantum Computing, Communication & Sensing',
+        summary: 'DST sanctions ₹600 crore in first-phase grants to premier IISc and IIT consortia to build indigenous 50-qubit processors and satellite-based quantum key distribution.',
+        atAGlance: [
+          { label: 'Phase-1 Grant', value: '₹600 Crore Sanctioned' },
+          { label: 'Structure', value: '4 Thematic Hubs (T-Hubs)' },
+          { label: 'Target Hardware', value: '50-Qubit Indigenous Processor' },
+          { label: 'Nodal Dept.', value: 'Dept. of Science & Tech (DST)' }
+        ],
+        brief: [
+          'Under the National Quantum Mission (NQM), the Department of Science and Technology (DST) formally approved four Thematic Hubs (T-Hubs) hosted at IISc Bengaluru, IIT Madras, IIT Bombay, and IIT Delhi in partnership with C-DOT and national labs.',
+          'The four hubs will spearhead mission-mode R&D in Quantum Computing, Quantum Communication, Quantum Sensing & Metrology, and Quantum Materials & Devices, with an initial outlay of ₹600 crore for lab infrastructure and startup incubation.',
+          'Key deliverables include demonstrating secure satellite-based Quantum Key Distribution (QKD) over 2,000 km and developing intermediate-scale superconducting and photonic quantum processors.'
+        ]
+      },
+      {
+        id: 'pib-2345987',
+        prid: '2345987',
+        date: 'December 4, 2026',
+        time: '12:15 PM IST',
+        ministry: 'Ministry of External Affairs',
+        ministryShort: 'External Affairs',
+        gsPapers: ['GS-II', 'Prelims'],
+        gsTags: ['GS-II (International Relations)', 'Prelims (Global Groupings)'],
+        title: 'India Co-Chairs 4th Global South Digital Public Infrastructure Conclave; Signs UPI & DigiLocker MoUs with 5 Partner Nations',
+        summary: 'MEA expands India Stack diplomacy across Africa and Southeast Asia, committing technical assistance and capacity-building grants for sovereign digital identity and fast payments.',
+        atAGlance: [
+          { label: 'Event', value: '4th Global South DPI Conclave' },
+          { label: 'New Agreements', value: '5 Partner Country MoUs' },
+          { label: 'Core Exports', value: 'UPI, DigiLocker & MOSIP' },
+          { label: 'Vision', value: 'Voice of Global South' }
+        ],
+        brief: [
+          'The Ministry of External Affairs (MEA), in collaboration with NPCI International, co-chaired the 4th Global South Digital Public Infrastructure (DPI) Conclave in New Delhi, hosting ministerial delegations from 38 developing nations.',
+          'India signed bilateral Memoranda of Understanding with five partner nations across East Africa and ASEAN to share open-source DPI frameworks modeled on UPI fast payments, DigiLocker verifiable credentials, and modular digital identity.',
+          'External Affairs officials emphasized that India\'s DPI model offers an affordable, interoperable, and sovereign alternative to proprietary big-tech monopolies, reinforcing financial inclusion across the Global South.'
+        ]
+      },
+      {
+        id: 'pib-2345960',
+        prid: '2345960',
+        date: 'December 4, 2026',
+        time: '11:10 AM IST',
+        ministry: 'Ministry of Education',
+        ministryShort: 'Education',
+        gsPapers: ['GS-II', 'GS-I'],
+        gsTags: ['GS-II (Education & NEP 2020)', 'GS-I (Social Empowerment)'],
+        title: "Ministry of Education Launches 'Exam Prep Karo' National Portal for Free Entrance & Recruitment Coaching",
+        summary: 'Built as a public digital good aligned with NEP 2020, the platform offers free video lectures, NCERT-aligned modules, and adaptive mock tests in 12 Indian languages.',
+        atAGlance: [
+          { label: 'Platform', value: 'Exam Prep Karo Portal' },
+          { label: 'Cost to Students', value: '100% Free Public Good' },
+          { label: 'Languages', value: '12 Indian Languages' },
+          { label: 'Policy Alignment', value: 'NEP 2020 Equity Mandate' }
+        ],
+        brief: [
+          'The Ministry of Education launched the "Exam Prep Karo" portal, a unified digital public platform offering free, high-quality preparation resources for national engineering, medical, university entrance, and public recruitment examinations.',
+          'Curated by faculty from IITs, AIIMS, and Central Universities, the portal provides structured video lectures, adaptive AI-assisted mock tests, and doubt-clearing forums across 12 regional languages.',
+          'The initiative directly addresses the financial burden of private coaching on rural and economically weaker students, expanding India\'s digital education ecosystem alongside DIKSHA, SWAYAM, and APAAR.'
+        ]
+      }
+    ];
+
+    const MINISTRY_LIST = [
+      'All', 'Finance', 'MeitY', 'Environment', 'Defence', 'Health', 'Agriculture', 'Science & Tech', 'External Affairs', 'Education'
+    ];
+
+    // =========================================================================
+    // 2. STATE & PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEY = 'pib_pulse_v2_spa';
+
+    let state = {
+      view: 'feed',           // 'feed' | 'article'
+      articles: [],
+      selectedId: null,
+      activeAiTab: 'deepdive', // 'deepdive' | 'eli15' | 'quiz' | 'qa'
+      filters: {
+        search: '',
+        ministry: 'All',
+        gs: 'All'             // 'All' | 'GS-I' | 'GS-II' | 'GS-III' | 'Prelims' | 'Saved'
+      },
+      bookmarks: [],
+      aiCache: {},            // { [id]: { deepDive, eli15, quiz, quizAnswers: {}, qa: [] } }
+      aiLoading: {
+        deepDive: false,
+        eli15: false,
+        quiz: false,
+        qa: false
+      }
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          const custom = parsed.customArticles || [];
+          state.articles = [...custom, ...INITIAL_ARTICLES];
+          state.bookmarks = parsed.bookmarks || [];
+          state.aiCache = parsed.aiCache || {};
+        } else {
+          state.articles = [...INITIAL_ARTICLES];
+        }
+      } catch (e) {
+        state.articles = [...INITIAL_ARTICLES];
+      }
+    }
+
+    function saveState() {
+      try {
+        const customArticles = state.articles.filter(a => a.isCustom);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          customArticles,
+          bookmarks: state.bookmarks,
+          aiCache: state.aiCache
+        }));
+      } catch (e) {
+        console.error('Storage save failed:', e);
+      }
+    }
+
+    function ensureCache(id) {
+      if (!state.aiCache[id]) {
+        state.aiCache[id] = { deepDive: null, eli15: null, quiz: null, quizAnswers: {}, qa: [] };
+      }
+      return state.aiCache[id];
+    }
+
+    // =========================================================================
+    // 3. GEMINI API CLIENT (with Exponential Backoff)
+    // =========================================================================
+    const GEMINI_API_KEY = ""; // Provided automatically at runtime
+    const GEMINI_MODEL = "gemini-3-flash-preview";
+
+    async function callGemini({ prompt, systemInstruction, responseSchema = null }) {
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${GEMINI_API_KEY}`;
+      const payload = { contents: [{ parts: [{ text: prompt }] }] };
+
+      if (systemInstruction) {
+        payload.systemInstruction = { parts: [{ text: systemInstruction }] };
+      }
+      if (responseSchema) {
+        payload.generationConfig = {
+          responseMimeType: "application/json",
+          responseSchema
+        };
+      }
+
+      const maxRetries = 4;
+      let delay = 1000;
+
+      for (let attempt = 0; attempt <= maxRetries; attempt++) {
+        try {
+          const res = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (!res.ok) {
+            if ((res.status === 429 || res.status >= 500) && attempt < maxRetries) {
+              await new Promise(r => setTimeout(r, delay));
+              delay *= 2;
+              continue;
+            }
+            throw new Error(`HTTP ${res.status}`);
+          }
+          const data = await res.json();
+          const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (!text) throw new Error('Empty AI response');
+          return responseSchema ? JSON.parse(text) : text;
+        } catch (err) {
+          if (attempt < maxRetries) {
+            await new Promise(r => setTimeout(r, delay));
+            delay *= 2;
+            continue;
+          }
+          throw err;
+        }
+      }
+    }
+
+    // =========================================================================
+    // 4. UTILITIES
+    // =========================================================================
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function showToast(msg, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const styles = {
+        info: 'bg-[#1B365D] text-white border-[#132847]',
+        success: 'bg-emerald-800 text-white border-emerald-700',
+        error: 'bg-red-700 text-white border-red-600'
+      };
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto px-4 py-2.5 rounded-xl border shadow-lg text-xs font-semibold animate-page-enter ${styles[type] || styles.info}`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => el.remove(), 260);
+      }, 2800);
+    }
+
+    function getFilteredArticles() {
+      const { search, ministry, gs } = state.filters;
+      const q = search.trim().toLowerCase();
+
+      return state.articles.filter(art => {
+        if (gs === 'Saved' && !state.bookmarks.includes(art.id)) return false;
+        if (gs !== 'All' && gs !== 'Saved' && !art.gsPapers.includes(gs)) return false;
+        if (ministry !== 'All' && art.ministryShort !== ministry) return false;
+        if (q) {
+          const hay = `${art.title} ${art.ministry} ${art.prid} ${art.summary} ${art.gsTags.join(' ')}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function getCurrentArticle() {
+      return state.articles.find(a => a.id === state.selectedId) || null;
+    }
+
+    // =========================================================================
+    // 5. SPA NAVIGATION (Page 1 <-> Page 2)
+    // =========================================================================
+    function openArticlePage(id, pushHistory = true) {
+      const exists = state.articles.some(a => a.id === id);
+      if (!exists) return;
+
+      state.selectedId = id;
+      state.view = 'article';
+
+      document.getElementById('view-feed').classList.add('hidden');
+      const artView = document.getElementById('view-article');
+      artView.classList.remove('hidden');
+
+      renderArticlePage();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+
+      if (pushHistory) {
+        try {
+          history.pushState({ view: 'article', id }, '', `#article-${id}`);
+        } catch (e) { /* Ignore in restricted sandboxes */ }
+      }
+    }
+
+    function openFeedPage(pushHistory = true) {
+      state.view = 'feed';
+      document.getElementById('view-article').classList.add('hidden');
+      document.getElementById('view-feed').classList.remove('hidden');
+
+      renderFeedStats();
+      renderFeedGrid();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+
+      if (pushHistory) {
+        try {
+          history.pushState({ view: 'feed' }, '', '#feed');
+        } catch (e) { /* Ignore in restricted sandboxes */ }
+      }
+    }
+
+    function navigateRelativeArticle(delta) {
+      const list = getFilteredArticles();
+      const pool = list.some(a => a.id === state.selectedId) ? list : state.articles;
+      const idx = pool.findIndex(a => a.id === state.selectedId);
+      if (idx === -1) return;
+      const nextIdx = idx + delta;
+      if (nextIdx >= 0 && nextIdx < pool.length) {
+        openArticlePage(pool[nextIdx].id, true);
+      }
+    }
+
+    function toggleBookmark(id) {
+      const idx = state.bookmarks.indexOf(id);
+      if (idx > -1) {
+        state.bookmarks.splice(idx, 1);
+        showToast('Removed from Saved releases');
+      } else {
+        state.bookmarks.push(id);
+        showToast('Saved for revision', 'success');
+      }
+      saveState();
+      renderFeedStats();
+      if (state.view === 'feed') {
+        renderFeedGrid();
+      } else {
+        renderArticleTopBar();
+      }
+    }
+
+    // =========================================================================
+    // 6. PAGE 1 RENDERERS (FEED VIEW)
+    // =========================================================================
+    function renderFeedStats() {
+      document.getElementById('feed-stat-total').textContent = state.articles.length;
+      document.getElementById('feed-stat-saved').textContent = state.bookmarks.length;
+    }
+
+    function renderMinistryChips() {
+      const container = document.getElementById('ministry-chips');
+      const all = [...MINISTRY_LIST];
+      state.articles.forEach(a => {
+        if (a.ministryShort && !all.includes(a.ministryShort)) all.push(a.ministryShort);
+      });
+
+      container.innerHTML = all.map(m => {
+        const active = state.filters.ministry === m;
+        return `
+          <button data-ministry="${escapeHtml(m)}" class="ministry-chip px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition cursor-pointer border ${
+            active
+              ? 'bg-[#1B365D] text-white border-[#1B365D] shadow-xs'
+              : 'bg-white text-slate-600 border-[#E5E0D8] hover:border-[#1B365D]/40 hover:text-[#1A1D24]'
+          }">
+            ${escapeHtml(m)}
+          </button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.ministry-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.filters.ministry = btn.dataset.ministry;
+          renderMinistryChips();
+          renderFeedGrid();
+        });
+      });
+    }
+
+    function renderFeedGrid() {
+      const grid = document.getElementById('feed-grid');
+      const empty = document.getElementById('feed-empty');
+      const filtered = getFilteredArticles();
+
+      document.getElementById('feed-visible-count').textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      grid.innerHTML = filtered.map(art => {
+        const isSaved = state.bookmarks.includes(art.id);
+        return `
+          <article data-id="${art.id}" class="feed-card group bg-white border border-[#E5E0D8] hover:border-[#1B365D]/50 rounded-2xl p-5 flex flex-col justify-between transition-all hover:shadow-md hover:-translate-y-0.5 cursor-pointer">
+            <div>
+              <!-- Top Meta -->
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-[#1B365D]/8 text-[#1B365D] border border-[#1B365D]/15 truncate max-w-[70%]">
+                  ${escapeHtml(art.ministryShort)}
+                </span>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <span class="text-[11px] font-medium text-slate-400">PIB ${escapeHtml(art.prid)}</span>
+                  <button data-bookmark="${art.id}" title="${isSaved ? 'Remove from Saved' : 'Save Release'}"
+                    class="p-1 rounded-lg hover:bg-[#FAF8F5] transition cursor-pointer ${isSaved ? 'text-[#D95D39]' : 'text-slate-300 group-hover:text-slate-400'}">
+                    <svg class="w-4 h-4" fill="${isSaved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Headline -->
+              <h2 class="font-serif font-bold text-[17px] leading-snug text-[#1A1D24] group-hover:text-[#1B365D] transition">
+                ${escapeHtml(art.title)}
+              </h2>
+
+              <!-- Summary -->
+              <p class="text-xs sm:text-[13px] text-slate-600 mt-2.5 leading-relaxed line-clamp-3">
+                ${escapeHtml(art.summary)}
+              </p>
+            </div>
+
+            <!-- Footer: GS Tags & Open Prompt -->
+            <div class="mt-4 pt-3.5 border-t border-[#E5E0D8]/70 flex items-center justify-between gap-2">
+              <div class="flex flex-wrap gap-1.5">
+                ${art.gsPapers.map(g => `
+                  <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-[#FAF8F5] text-[#D95D39] border border-[#E5E0D8]">
+                    ${escapeHtml(g)}
+                  </span>
+                `).join('')}
+                ${art.isCustom ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">Custom</span>` : ''}
+              </div>
+              <span class="text-xs font-semibold text-[#1B365D] group-hover:translate-x-0.5 transition-transform inline-flex items-center gap-1 shrink-0">
+                Read <span aria-hidden="true">→</span>
+              </span>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.feed-card').forEach(card => {
+        card.addEventListener('click', (e) => {
+          const bm = e.target.closest('[data-bookmark]');
+          if (bm) {
+            e.stopPropagation();
+            toggleBookmark(bm.dataset.bookmark);
+            return;
+          }
+          openArticlePage(card.dataset.id, true);
+        });
+      });
+    }
+
+    // =========================================================================
+    // 7. PAGE 2 RENDERERS (FULL-PAGE ARTICLE & AI EXPLAINER STUDIO)
+    // =========================================================================
+    function renderArticlePage() {
+      renderArticleTopBar();
+      renderArticleContent();
+      renderAiTabs();
+      renderAiStudioBody();
+    }
+
+    function renderArticleTopBar() {
+      const art = getCurrentArticle();
+      if (!art) return;
+
+      const list = getFilteredArticles();
+      const pool = list.some(a => a.id === art.id) ? list : state.articles;
+      const idx = pool.findIndex(a => a.id === art.id);
+
+      document.getElementById('article-counter').textContent = `Release ${idx + 1} of ${pool.length}`;
+      document.getElementById('btn-prev-article').disabled = idx <= 0;
+      document.getElementById('btn-next-article').disabled = idx >= pool.length - 1;
+
+      const isSaved = state.bookmarks.includes(art.id);
+      const bmBtn = document.getElementById('btn-article-bookmark');
+      const bmIcon = document.getElementById('article-bookmark-icon');
+      const bmLabel = document.getElementById('article-bookmark-label');
+
+      if (isSaved) {
+        bmBtn.classList.add('bg-[#D95D39]/10', 'border-[#D95D39]/40', 'text-[#D95D39]');
+        bmBtn.classList.remove('bg-white', 'border-[#E5E0D8]', 'text-slate-700');
+        bmIcon.setAttribute('fill', 'currentColor');
+        bmLabel.textContent = 'Saved';
+      } else {
+        bmBtn.classList.remove('bg-[#D95D39]/10', 'border-[#D95D39]/40', 'text-[#D95D39]');
+        bmBtn.classList.add('bg-white', 'border-[#E5E0D8]', 'text-slate-700');
+        bmIcon.setAttribute('fill', 'none');
+        bmLabel.textContent = 'Save';
+      }
+    }
+
+    function renderArticleContent() {
+      const pane = document.getElementById('article-content-pane');
+      const art = getCurrentArticle();
+      if (!art) return;
+
+      pane.innerHTML = `
+        <!-- Metadata Row -->
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <span class="px-3 py-1 rounded-lg font-bold bg-[#1B365D] text-white">
+            ${escapeHtml(art.ministry)}
+          </span>
+          <span class="px-2.5 py-1 rounded-lg font-semibold bg-[#FAF8F5] text-slate-600 border border-[#E5E0D8]">
+            PIB ID: ${escapeHtml(art.prid)}
+          </span>
+          <span class="text-slate-500 font-medium">${escapeHtml(art.date)} • ${escapeHtml(art.time)}</span>
+        </div>
+
+        <!-- Editorial Headline -->
+        <h1 class="font-serif font-black text-2xl sm:text-3xl text-[#1A1D24] leading-tight">
+          ${escapeHtml(art.title)}
+        </h1>
+
+        <!-- GS Tags -->
+        <div class="flex flex-wrap gap-2">
+          ${art.gsTags.map(tag => `
+            <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-[#D95D39]/10 text-[#D95D39] border border-[#D95D39]/25">
+              ${escapeHtml(tag)}
+            </span>
+          `).join('')}
+        </div>
+
+        <!-- At a Glance Key Metrics Box -->
+        <div class="bg-[#FAF8F5] border border-[#E5E0D8] rounded-2xl p-5">
+          <div class="flex items-center gap-2 mb-3.5">
+            <span class="w-2 h-2 rounded-full bg-[#D95D39]"></span>
+            <h2 class="text-xs font-bold uppercase tracking-wider text-[#1B365D]">At a Glance — Key Highlights</h2>
+          </div>
+          <div class="grid grid-cols-2 gap-3.5">
+            ${art.atAGlance.map(item => `
+              <div class="bg-white border border-[#E5E0D8] rounded-xl p-3">
+                <div class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">${escapeHtml(item.label)}</div>
+                <div class="text-sm font-bold text-[#1A1D24] mt-0.5">${escapeHtml(item.value)}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- Full Structured Brief -->
+        <div class="space-y-4">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 border-b border-[#E5E0D8] pb-2">
+            Compiled Press Release Brief
+          </h2>
+          ${art.brief.map(para => `
+            <p class="text-[15px] text-[#1A1D24]/90 leading-[1.75]">
+              ${escapeHtml(para)}
+            </p>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderAiTabs() {
+      document.querySelectorAll('.ai-tab-btn').forEach(btn => {
+        const active = btn.dataset.aiTab === state.activeAiTab;
+        if (active) {
+          btn.classList.add('border-[#D95D39]', 'text-[#1B365D]', 'bg-white');
+          btn.classList.remove('border-transparent', 'text-slate-500');
+        } else {
+          btn.classList.remove('border-[#D95D39]', 'text-[#1B365D]', 'bg-white');
+          btn.classList.add('border-transparent', 'text-slate-500');
+        }
+      });
+    }
+
+    function renderSkeleton(label) {
+      return `
+        <div class="p-4 rounded-xl bg-[#FAF8F5] border border-[#E5E0D8] space-y-3 animate-pulse">
+          <div class="flex items-center gap-2 text-xs font-semibold text-[#1B365D]">
+            <svg class="w-4 h-4 animate-spin text-[#D95D39]" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+            <span>${escapeHtml(label)}</span>
+          </div>
+          <div class="h-3 bg-[#E5E0D8] rounded w-3/4"></div>
+          <div class="h-3 bg-[#E5E0D8] rounded w-full"></div>
+          <div class="h-3 bg-[#E5E0D8] rounded w-5/6"></div>
+        </div>
+      `;
+    }
+
+    function renderAiStudioBody() {
+      const body = document.getElementById('ai-studio-body');
+      const art = getCurrentArticle();
+      if (!art) return;
+      const cache = ensureCache(art.id);
+
+      // TAB 1: DEEP-DIVE EXPLAINER
+      if (state.activeAiTab === 'deepdive') {
+        if (state.aiLoading.deepDive) {
+          body.innerHTML = renderSkeleton('Generating structured policy deep-dive with Gemini...');
+          return;
+        }
+        if (!cache.deepDive) {
+          body.innerHTML = `
+            <div class="text-center py-8 px-4 space-y-3">
+              <div class="w-11 h-11 rounded-xl bg-[#FAF8F5] border border-[#E5E0D8] flex items-center justify-center mx-auto text-[#1B365D]">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+              </div>
+              <h3 class="font-serif font-bold text-base text-[#1A1D24]">Deep-Dive Policy Explainer</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">Generate policy background, key provisions, significance for India, Prelims facts, and a UPSC Mains analytical angle.</p>
+              <button id="btn-run-deepdive" class="px-4 py-2.5 rounded-xl text-xs font-semibold bg-[#1B365D] hover:bg-[#132847] text-white transition shadow-sm cursor-pointer">
+                Generate Deep-Dive Explainer
+              </button>
+            </div>
+          `;
+          document.getElementById('btn-run-deepdive').addEventListener('click', () => runDeepDive(art));
+          return;
+        }
+
+        const dd = cache.deepDive;
+        body.innerHTML = `
+          <div class="space-y-4 animate-page-enter">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#1B365D]">Structured Analysis</span>
+              <button id="btn-regen-deepdive" class="text-[11px] font-semibold text-[#D95D39] hover:underline cursor-pointer">Regenerate</button>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-[#FAF8F5] border border-[#E5E0D8]">
+              <h4 class="text-xs font-bold text-[#1B365D] uppercase mb-1">Policy Background</h4>
+              <p class="text-xs sm:text-[13px] text-slate-700 leading-relaxed">${escapeHtml(dd.background)}</p>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-white border border-[#E5E0D8]">
+              <h4 class="text-xs font-bold text-[#1B365D] uppercase mb-1.5">Key Provisions</h4>
+              <ul class="space-y-1.5 text-xs sm:text-[13px] text-slate-700">
+                ${(dd.provisions || []).map(p => `<li class="flex items-start gap-2"><span class="text-[#D95D39] font-bold">•</span><span>${escapeHtml(p)}</span></li>`).join('')}
+              </ul>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-white border border-[#E5E0D8]">
+              <h4 class="text-xs font-bold text-emerald-800 uppercase mb-1">Significance for India</h4>
+              <p class="text-xs sm:text-[13px] text-slate-700 leading-relaxed">${escapeHtml(dd.significance)}</p>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-amber-50/60 border border-amber-200/80">
+              <h4 class="text-xs font-bold text-amber-900 uppercase mb-1.5">High-Yield Prelims Facts</h4>
+              <ul class="space-y-1 text-xs text-slate-800">
+                ${(dd.prelimsFacts || []).map(f => `<li class="flex items-start gap-1.5"><span class="text-[#D95D39]">▸</span><span>${escapeHtml(f)}</span></li>`).join('')}
+              </ul>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-[#1B365D]/5 border border-[#1B365D]/15">
+              <h4 class="text-xs font-bold text-[#1B365D] uppercase mb-1">UPSC Mains Analytical Angle</h4>
+              <p class="text-xs sm:text-[13px] text-slate-800 leading-relaxed">${escapeHtml(dd.mainsAngle)}</p>
+            </div>
+          </div>
+        `;
+        document.getElementById('btn-regen-deepdive').addEventListener('click', () => runDeepDive(art));
+        return;
+      }
+
+      // TAB 2: ELI15 (SIMPLE MODE)
+      if (state.activeAiTab === 'eli15') {
+        if (state.aiLoading.eli15) {
+          body.innerHTML = renderSkeleton('Translating policy jargon into simple language...');
+          return;
+        }
+        if (!cache.eli15) {
+          body.innerHTML = `
+            <div class="text-center py-8 px-4 space-y-3">
+              <div class="w-11 h-11 rounded-xl bg-[#FAF8F5] border border-[#E5E0D8] flex items-center justify-center mx-auto text-[#D95D39]">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                </svg>
+              </div>
+              <h3 class="font-serif font-bold text-base text-[#1A1D24]">ELI15 — Simple Mode</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">Understand this press release in plain, jargon-free language with a relatable everyday Indian analogy.</p>
+              <button id="btn-run-eli15" class="px-4 py-2.5 rounded-xl text-xs font-semibold bg-[#D95D39] hover:bg-[#BF4B29] text-white transition shadow-sm cursor-pointer">
+                Simplify This Release (ELI15)
+              </button>
+            </div>
+          `;
+          document.getElementById('btn-run-eli15').addEventListener('click', () => runEli15(art));
+          return;
+        }
+
+        body.innerHTML = `
+          <div class="space-y-4 animate-page-enter">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-[#D95D39] text-white">Simple Mode</span>
+              <button id="btn-regen-eli15" class="text-[11px] font-semibold text-[#1B365D] hover:underline cursor-pointer">Regenerate</button>
+            </div>
+            <div class="p-4 rounded-xl bg-[#FAF8F5] border border-[#E5E0D8]">
+              <h4 class="text-xs font-bold text-[#1A1D24] uppercase mb-1.5">In Plain English</h4>
+              <p class="text-sm text-slate-800 leading-relaxed">${escapeHtml(cache.eli15.explanation)}</p>
+            </div>
+            <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200">
+              <h4 class="text-xs font-bold text-[#D95D39] uppercase mb-1.5">Everyday Indian Analogy</h4>
+              <p class="text-xs sm:text-sm text-slate-800 italic leading-relaxed">${escapeHtml(cache.eli15.analogy)}</p>
+            </div>
+          </div>
+        `;
+        document.getElementById('btn-regen-eli15').addEventListener('click', () => runEli15(art));
+        return;
+      }
+
+      // TAB 3: UPSC PRELIMS QUIZ
+      if (state.activeAiTab === 'quiz') {
+        if (state.aiLoading.quiz) {
+          body.innerHTML = renderSkeleton('Crafting UPSC-style statement MCQs...');
+          return;
+        }
+        if (!cache.quiz) {
+          body.innerHTML = `
+            <div class="text-center py-8 px-4 space-y-3">
+              <div class="w-11 h-11 rounded-xl bg-[#FAF8F5] border border-[#E5E0D8] flex items-center justify-center mx-auto text-[#1B365D]">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+                </svg>
+              </div>
+              <h3 class="font-serif font-bold text-base text-[#1A1D24]">UPSC Prelims Practice Quiz</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">Generate 3 statement-based UPSC Prelims MCQs with instant answer checking, score tracking, and explanations.</p>
+              <button id="btn-run-quiz" class="px-4 py-2.5 rounded-xl text-xs font-semibold bg-[#1B365D] hover:bg-[#132847] text-white transition shadow-sm cursor-pointer">
+                Generate 3 Prelims MCQs
+              </button>
+            </div>
+          `;
+          document.getElementById('btn-run-quiz').addEventListener('click', () => runQuiz(art));
+          return;
+        }
+
+        const totalQ = cache.quiz.length;
+        const answeredCount = Object.keys(cache.quizAnswers).length;
+        const score = cache.quiz.reduce((acc, q, i) => acc + (cache.quizAnswers[i] === q.correctIndex ? 1 : 0), 0);
+
+        body.innerHTML = `
+          <div class="space-y-4 animate-page-enter">
+            <div class="flex items-center justify-between bg-[#FAF8F5] px-3.5 py-2.5 rounded-xl border border-[#E5E0D8]">
+              <span class="text-xs font-bold text-[#1B365D]">Score: ${score} / ${totalQ} ${answeredCount === totalQ ? '✓' : ''}</span>
+              <button id="btn-regen-quiz" class="text-[11px] font-semibold text-[#D95D39] hover:underline cursor-pointer">New Quiz</button>
+            </div>
+
+            ${cache.quiz.map((q, qIdx) => {
+              const chosen = cache.quizAnswers[qIdx];
+              const isDone = chosen !== undefined;
+              return `
+                <div class="p-4 rounded-xl bg-white border border-[#E5E0D8] space-y-2.5">
+                  <p class="text-xs sm:text-[13px] font-semibold text-[#1A1D24] whitespace-pre-line leading-relaxed">
+                    <span class="text-[#D95D39] font-bold">Q${qIdx + 1}.</span> ${escapeHtml(q.question)}
+                  </p>
+                  <div class="space-y-1.5">
+                    ${q.options.map((opt, oIdx) => {
+                      let cls = 'bg-[#FAF8F5] border-[#E5E0D8] hover:bg-[#F1ECE4] text-slate-700';
+                      if (isDone) {
+                        if (oIdx === q.correctIndex) cls = 'bg-emerald-50 border-emerald-400 text-emerald-900 font-semibold';
+                        else if (oIdx === chosen) cls = 'bg-red-50 border-red-400 text-red-900';
+                        else cls = 'bg-slate-50 border-slate-200 text-slate-400';
+                      }
+                      return `
+                        <button data-qidx="${qIdx}" data-oidx="${oIdx}" ${isDone ? 'disabled' : ''}
+                          class="quiz-opt w-full text-left px-3 py-2 rounded-lg border text-xs transition flex items-start gap-2 ${cls} ${!isDone ? 'cursor-pointer' : ''}">
+                          <span class="font-bold shrink-0">${String.fromCharCode(65 + oIdx)}.</span>
+                          <span>${escapeHtml(opt)}</span>
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+                  ${isDone ? `
+                    <div class="p-2.5 rounded-lg text-[11px] leading-relaxed ${chosen === q.correctIndex ? 'bg-emerald-50 text-emerald-900 border border-emerald-200' : 'bg-amber-50 text-amber-900 border border-amber-200'}">
+                      <strong>${chosen === q.correctIndex ? 'Correct!' : 'Incorrect.'}</strong> ${escapeHtml(q.explanation)}
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+
+        document.getElementById('btn-regen-quiz').addEventListener('click', () => runQuiz(art));
+        body.querySelectorAll('.quiz-opt').forEach(btn => {
+          btn.addEventListener('click', () => {
+            cache.quizAnswers[Number(btn.dataset.qidx)] = Number(btn.dataset.oidx);
+            saveState();
+            renderAiStudioBody();
+          });
+        });
+        return;
+      }
+
+      // TAB 4: CONTEXTUAL Q&A
+      if (state.activeAiTab === 'qa') {
+        body.innerHTML = `
+          <div class="flex flex-col h-full space-y-3 animate-page-enter">
+            <div id="qa-messages" class="space-y-2.5 max-h-72 overflow-y-auto pr-1">
+              ${cache.qa.length === 0 ? `
+                <div class="text-center py-6 px-3 bg-[#FAF8F5] rounded-xl border border-[#E5E0D8]">
+                  <p class="text-xs font-semibold text-[#1A1D24]">Ask Gemini about this release</p>
+                  <p class="text-[11px] text-slate-500 mt-1">e.g., "What are the constitutional provisions linked to this?" or "Give a 150-word Mains conclusion."</p>
+                </div>
+              ` : cache.qa.map(item => `
+                <div class="space-y-1.5 text-xs">
+                  <div class="flex justify-end">
+                    <div class="bg-[#1B365D] text-white px-3 py-2 rounded-xl rounded-tr-xs max-w-[88%]">${escapeHtml(item.q)}</div>
+                  </div>
+                  <div class="flex justify-start">
+                    <div class="bg-[#FAF8F5] border border-[#E5E0D8] text-[#1A1D24] px-3 py-2 rounded-xl rounded-tl-xs max-w-[92%] leading-relaxed">
+                      <span class="font-bold text-[#D95D39] mr-1">Gemini:</span>${escapeHtml(item.a)}
+                    </div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+
+            <form id="studio-qa-form" class="flex items-center gap-2 pt-2 border-t border-[#E5E0D8]">
+              <input id="studio-qa-input" type="text" placeholder="Ask a follow-up question..." required
+                class="flex-1 px-3 py-2 text-xs bg-[#FAF8F5] border border-[#E5E0D8] rounded-xl focus:outline-none focus:border-[#1B365D]" />
+              <button id="studio-qa-submit" type="submit" ${state.aiLoading.qa ? 'disabled' : ''}
+                class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#1B365D] hover:bg-[#132847] text-white transition disabled:opacity-50 cursor-pointer">
+                Send
+              </button>
+            </form>
+          </div>
+        `;
+
+        const msgBox = document.getElementById('qa-messages');
+        if (msgBox) msgBox.scrollTop = msgBox.scrollHeight;
+
+        document.getElementById('studio-qa-form').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const input = document.getElementById('studio-qa-input');
+          const q = input.value.trim();
+          if (!q || state.aiLoading.qa) return;
+
+          state.aiLoading.qa = true;
+          cache.qa.push({ q, a: 'Thinking...' });
+          renderAiStudioBody();
+
+          try {
+            const ans = await callGemini({
+              systemInstruction: "You are PIB Pulse AI, an authoritative Indian public policy and UPSC assistant. Answer concisely in 2-4 crisp sentences grounded in the provided PIB release.",
+              prompt: `Release: ${art.title} (${art.ministry})\nBrief: ${art.brief.join(' ')}\n\nQuestion: ${q}`
+            });
+            cache.qa[cache.qa.length - 1].a = ans.trim();
+            saveState();
+          } catch (err) {
+            cache.qa[cache.qa.length - 1].a = 'Unable to reach Gemini right now. Please try again.';
+          } finally {
+            state.aiLoading.qa = false;
+            renderAiStudioBody();
+          }
+        });
+      }
+    }
+
+    // =========================================================================
+    // 8. GEMINI AI ACTIONS
+    // =========================================================================
+    async function runDeepDive(art) {
+      state.aiLoading.deepDive = true;
+      renderAiStudioBody();
+      const schema = {
+        type: "OBJECT",
+        properties: {
+          background: { type: "STRING" },
+          provisions: { type: "ARRAY", items: { type: "STRING" } },
+          significance: { type: "STRING" },
+          prelimsFacts: { type: "ARRAY", items: { type: "STRING" } },
+          mainsAngle: { type: "STRING" }
+        },
+        required: ["background", "provisions", "significance", "prelimsFacts", "mainsAngle"]
+      };
+      try {
+        const res = await callGemini({
+          systemInstruction: "You are a senior Indian public policy analyst and UPSC mentor. Return crisp, high-density structured JSON.",
+          prompt: `Provide a deep-dive explainer for this PIB release:\nTitle: ${art.title}\nMinistry: ${art.ministry}\nBrief: ${art.brief.join(' ')}`,
+          responseSchema: schema
+        });
+        ensureCache(art.id).deepDive = res;
+        saveState();
+        showToast('Deep-Dive Explainer ready', 'success');
+      } catch (e) {
+        showToast('Failed to generate Deep-Dive', 'error');
+      } finally {
+        state.aiLoading.deepDive = false;
+        renderAiStudioBody();
+      }
+    }
+
+    async function runEli15(art) {
+      state.aiLoading.eli15 = true;
+      renderAiStudioBody();
+      const schema = {
+        type: "OBJECT",
+        properties: {
+          explanation: { type: "STRING" },
+          analogy: { type: "STRING" }
+        },
+        required: ["explanation", "analogy"]
+      };
+      try {
+        const res = await callGemini({
+          systemInstruction: "Explain Indian government press releases to a bright 15-year-old without bureaucratic jargon. Include a relatable everyday Indian analogy.",
+          prompt: `Explain simply:\nTitle: ${art.title}\nMinistry: ${art.ministry}\nBrief: ${art.brief.join(' ')}`,
+          responseSchema: schema
+        });
+        ensureCache(art.id).eli15 = res;
+        saveState();
+        showToast('ELI15 explanation ready', 'success');
+      } catch (e) {
+        showToast('Failed to generate ELI15', 'error');
+      } finally {
+        state.aiLoading.eli15 = false;
+        renderAiStudioBody();
+      }
+    }
+
+    async function runQuiz(art) {
+      state.aiLoading.quiz = true;
+      renderAiStudioBody();
+      const schema = {
+        type: "ARRAY",
+        items: {
+          type: "OBJECT",
+          properties: {
+            question: { type: "STRING" },
+            options: { type: "ARRAY", items: { type: "STRING" } },
+            correctIndex: { type: "INTEGER" },
+            explanation: { type: "STRING" }
+          },
+          required: ["question", "options", "correctIndex", "explanation"]
+        }
+      };
+      try {
+        const res = await callGemini({
+          systemInstruction: "You are a UPSC Prelims examiner. Generate exactly 3 statement-based MCQs (4 options, 0-based correctIndex, concise explanation) based on the PIB release.",
+          prompt: `Create 3 UPSC Prelims MCQs for:\nTitle: ${art.title}\nMinistry: ${art.ministry}\nBrief: ${art.brief.join(' ')}`,
+          responseSchema: schema
+        });
+        const cache = ensureCache(art.id);
+        cache.quiz = res;
+        cache.quizAnswers = {};
+        saveState();
+        showToast('3 Prelims MCQs generated', 'success');
+      } catch (e) {
+        showToast('Failed to generate quiz', 'error');
+      } finally {
+        state.aiLoading.quiz = false;
+        renderAiStudioBody();
+      }
+    }
+
+    // =========================================================================
+    // 9. COMPILE NEW PIB MODAL & MARKDOWN EXPORT
+    // =========================================================================
+    function openCompileModal() {
+      const m = document.getElementById('compile-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      document.getElementById('compile-error').classList.add('hidden');
+    }
+
+    function closeCompileModal() {
+      const m = document.getElementById('compile-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    async function handleCompileSubmit(e) {
+      e.preventDefault();
+      const raw = document.getElementById('compile-raw').value.trim();
+      const optTitle = document.getElementById('compile-title').value.trim();
+      const optMin = document.getElementById('compile-ministry').value.trim();
+      const errEl = document.getElementById('compile-error');
+      const btn = document.getElementById('btn-submit-compile');
+      const spin = document.getElementById('compile-spinner');
+      const lbl = document.getElementById('compile-btn-text');
+
+      if (!raw) return;
+
+      errEl.classList.add('hidden');
+      btn.disabled = true;
+      spin.classList.remove('hidden');
+      lbl.textContent = 'Structuring with Gemini...';
+
+      const schema = {
+        type: "OBJECT",
+        properties: {
+          title: { type: "STRING" },
+          ministry: { type: "STRING" },
+          ministryShort: { type: "STRING" },
+          gsPapers: { type: "ARRAY", items: { type: "STRING" } },
+          gsTags: { type: "ARRAY", items: { type: "STRING" } },
+          summary: { type: "STRING" },
+          atAGlance: {
+            type: "ARRAY",
+            items: {
+              type: "OBJECT",
+              properties: { label: { type: "STRING" }, value: { type: "STRING" } },
+              required: ["label", "value"]
+            }
+          },
+          brief: { type: "ARRAY", items: { type: "STRING" } }
+        },
+        required: ["title", "ministry", "ministryShort", "gsPapers", "gsTags", "summary", "atAGlance", "brief"]
+      };
+
+      try {
+        const res = await callGemini({
+          systemInstruction: "You are a senior PIB India editor. Structure the provided raw text or topic into a formatted PIB Pulse release. For gsPapers use values from ['GS-I','GS-II','GS-III','Prelims']. Provide 4 concise atAGlance items and 3 brief paragraphs.",
+          prompt: `Optional Title: ${optTitle || 'Extract'}\nOptional Ministry: ${optMin || 'Extract'}\n\nInput:\n${raw}`,
+          responseSchema: schema
+        });
+
+        const newArt = {
+          id: 'pib-custom-' + Date.now(),
+          prid: String(Math.floor(2347000 + Math.random() * 8999)),
+          date: 'December 4, 2026',
+          time: 'Just Compiled',
+          ministry: optMin || res.ministry,
+          ministryShort: res.ministryShort || 'Custom',
+          gsPapers: res.gsPapers?.length ? res.gsPapers : ['GS-II'],
+          gsTags: res.gsTags?.length ? res.gsTags : ['GS-II (Governance)'],
+          title: optTitle || res.title,
+          summary: res.summary,
+          atAGlance: (res.atAGlance || []).slice(0, 4),
+          brief: res.brief || [raw],
+          isCustom: true
+        };
+
+        state.articles.unshift(newArt);
+        saveState();
+        document.getElementById('compile-form').reset();
+        closeCompileModal();
+        renderMinistryChips();
+        renderFeedStats();
+        renderFeedGrid();
+        showToast('Compiled & added to Daily Feed!', 'success');
+        openArticlePage(newArt.id, true);
+      } catch (err) {
+        errEl.textContent = 'Could not compile release with Gemini API. Please try again.';
+        errEl.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        spin.classList.add('hidden');
+        lbl.textContent = 'Compile with Gemini AI';
+      }
+    }
+
+    function downloadMarkdown(filename, content) {
+      const blob = new Blob([content], { type: 'text/markdown;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function formatArticleMd(art) {
+      let md = `## ${art.title}\n`;
+      md += `- **Ministry:** ${art.ministry}\n`;
+      md += `- **PIB ID:** ${art.prid} | **Date:** ${art.date} (${art.time})\n`;
+      md += `- **GS Tags:** ${art.gsTags.join(', ')}\n\n`;
+      md += `### At a Glance\n${art.atAGlance.map(i => `- **${i.label}:** ${i.value}`).join('\n')}\n\n`;
+      md += `### Compiled Brief\n${art.brief.join('\n\n')}\n\n`;
+      const c = state.aiCache[art.id];
+      if (c?.deepDive) {
+        md += `### AI Deep-Dive\n- **Background:** ${c.deepDive.background}\n- **Significance:** ${c.deepDive.significance}\n- **Mains Angle:** ${c.deepDive.mainsAngle}\n\n`;
+      }
+      return md;
+    }
+
+    function exportDailyDigest() {
+      const list = getFilteredArticles();
+      if (!list.length) return showToast('No releases to export', 'error');
+      let md = `# PIB Pulse — Daily Policy Digest (December 4, 2026)\n\n---\n\n`;
+      list.forEach(art => { md += formatArticleMd(art) + `---\n\n`; });
+      downloadMarkdown('PIB-Pulse-Daily-Digest-2026-12-04.md', md);
+      showToast(`Exported ${list.length} releases (.md)`, 'success');
+    }
+
+    function exportSingleArticle() {
+      const art = getCurrentArticle();
+      if (!art) return;
+      const md = `# PIB Pulse — Policy Explainer\n\n` + formatArticleMd(art);
+      downloadMarkdown(`PIB-${art.prid}.md`, md);
+      showToast(`Exported PIB ${art.prid} (.md)`, 'success');
+    }
+
+    // =========================================================================
+    // 10. INITIALIZATION & EVENT BINDINGS
+    // =========================================================================
+    function syncGsButtons() {
+      document.querySelectorAll('.gs-btn').forEach(btn => {
+        const active = btn.dataset.gs === state.filters.gs;
+        if (active) {
+          btn.classList.add('bg-[#1B365D]', 'text-white');
+          btn.classList.remove('text-slate-600', 'hover:bg-[#FAF8F5]');
+        } else {
+          btn.classList.remove('bg-[#1B365D]', 'text-white');
+          btn.classList.add('text-slate-600', 'hover:bg-[#FAF8F5]');
+        }
+      });
+    }
+
+    function init() {
+      loadState();
+      renderFeedStats();
+      renderMinistryChips();
+      renderFeedGrid();
+
+      // Search
+      document.getElementById('search-input').addEventListener('input', (e) => {
+        state.filters.search = e.target.value;
+        renderFeedGrid();
+      });
+
+      // GS Filters
+      document.querySelectorAll('.gs-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.filters.gs = btn.dataset.gs;
+          syncGsButtons();
+          renderFeedGrid();
+        });
+      });
+
+      // Reset Filters
+      document.getElementById('btn-reset-filters').addEventListener('click', () => {
+        state.filters = { search: '', ministry: 'All', gs: 'All' };
+        document.getElementById('search-input').value = '';
+        syncGsButtons();
+        renderMinistryChips();
+        renderFeedGrid();
+      });
+
+      // Page 2 Navigation Controls
+      document.getElementById('btn-back-feed').addEventListener('click', () => openFeedPage(true));
+      document.getElementById('btn-prev-article').addEventListener('click', () => navigateRelativeArticle(-1));
+      document.getElementById('btn-next-article').addEventListener('click', () => navigateRelativeArticle(1));
+      document.getElementById('btn-article-bookmark').addEventListener('click', () => {
+        if (state.selectedId) toggleBookmark(state.selectedId);
+      });
+      document.getElementById('btn-export-article').addEventListener('click', exportSingleArticle);
+
+      // AI Studio Tabs
+      document.querySelectorAll('.ai-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeAiTab = btn.dataset.aiTab;
+          renderAiTabs();
+          renderAiStudioBody();
+        });
+      });
+
+      // Compile Modal & Digest Export
+      document.getElementById('btn-open-compile').addEventListener('click', openCompileModal);
+      document.getElementById('btn-close-compile').addEventListener('click', closeCompileModal);
+      document.getElementById('btn-cancel-compile').addEventListener('click', closeCompileModal);
+      document.getElementById('compile-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'compile-modal') closeCompileModal();
+      });
+      document.getElementById('compile-form').addEventListener('submit', handleCompileSubmit);
+      document.getElementById('btn-export-digest').addEventListener('click', exportDailyDigest);
+
+      // Browser Back/Forward Support
+      window.addEventListener('popstate', (e) => {
+        if (e.state?.view === 'article' && e.state.id) {
+          openArticlePage(e.state.id, false);
+        } else {
+          openFeedPage(false);
+        }
+      });
+
+      // Escape Key to Return to Feed (or close modal)
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          const modalOpen = !document.getElementById('compile-modal').classList.contains('hidden');
+          if (modalOpen) {
+            closeCompileModal();
+          } else if (state.view === 'article') {
+            openFeedPage(true);
+          }
+        }
+      });
+
+      // Deep-link hash support on load
+      if (window.location.hash.startsWith('#article-')) {
+        const id = window.location.hash.replace('#article-', '');
+        if (state.articles.some(a => a.id === id)) {
+          openArticlePage(id, false);
+        }
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
